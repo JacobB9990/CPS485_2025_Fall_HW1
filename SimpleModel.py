@@ -60,7 +60,18 @@ class LogisticRegression:
 # ------------------------------
 # Load Dataset (Wine Quality)
 # ------------------------------
-df = pd.read_csv("data/winequality-red.csv", sep=";")
+inp = int(input("Please choose red wine (1) or white wine (2). "))
+wine_type = None
+
+if inp == 1:
+    wine_type = "RedWine"
+    df = pd.read_csv("data/winequality-red.csv", sep=";")
+elif inp == 2:
+    wine_type = "WhiteWine"
+    df = pd.read_csv("data/winequality-red.csv", sep=";")
+else:
+    print("Invalid Exiting...")
+    exit()
 
 # Binary classification: good (quality >= 6) vs bad (quality < 6)
 df["label"] = (df["quality"] >= 6).astype(int)
@@ -101,7 +112,8 @@ plt.figure()
 plt.plot(model.losses)
 plt.xlabel("Epochs")
 plt.ylabel("Loss")
-plt.title("Training Loss Curve")
+plt.title(f"Training Loss Curve ({wine_type})")
+plt.savefig(f"out/{wine_type}_Loss_Curve.png")
 plt.show()
 
 # 2. Confusion Matrix Heatmap
@@ -111,7 +123,8 @@ sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
             xticklabels=["Bad","Good"], yticklabels=["Bad","Good"])
 plt.xlabel("Predicted")
 plt.ylabel("Actual")
-plt.title("Confusion Matrix Heatmap")
+plt.title(f"Confusion Matrix Heatmap ({wine_type})")
+plt.savefig(f"out/{wine_type}_Confustion_Matrix_Heatmap.png")
 plt.show()
 
 # 3. ROC Curve + AUC
@@ -124,14 +137,16 @@ plt.plot(fpr, tpr, color="blue", label=f"AUC = {roc_auc:.2f}")
 plt.plot([0,1],[0,1], color="red", linestyle="--")
 plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
-plt.title("ROC Curve")
+plt.title(f"ROC Curve ({wine_type})")
 plt.legend()
+plt.savefig(f"out/{wine_type}_ROC_Curve.png")
 plt.show()
 
 # 4. Feature Correlation Heatmap (dataset-level)
 plt.figure(figsize=(10,8))
 sns.heatmap(df.corr(), cmap="coolwarm", annot=False)
-plt.title("Feature Correlation Heatmap")
+plt.title(f"Feature Correlation Heatmap ({wine_type})")
+plt.savefig(f"out/{wine_type}_Feature_Weights_Correlation_Heatmap.png")
 plt.show()
 
 # 5. Feature Weights (from logistic regression)
@@ -141,9 +156,14 @@ weights = model.w
 plt.figure(figsize=(10,5))
 sns.barplot(x=feature_names, y=weights)
 plt.xticks(rotation=45)
-plt.title("Feature Weights (Logistic Regression)")
+plt.title(f"Feature Weights (Logistic Regression) ({wine_type})")
 plt.ylabel("Weight Value")
+plt.savefig(f"out/{wine_type}_Feature_Weights.png")
 plt.show()
+
+exit()
+
+# Not run
 
 print("Test wine")
 new_wine = np.array([[10.8,0.3,0.74,2.6,0.095,
