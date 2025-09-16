@@ -49,6 +49,8 @@ class LogisticRegression:
                 print(f"Epoch {epoch}, Loss: {loss:.4f}")
 
     def predict_proba(self, X):
+        if self.w is None:
+            raise ValueError("Model weights are not initialized. Fit the model before prediction.")
         return self.sigmoid(np.dot(X, self.w) + self.b)
 
     def predict(self, X):
@@ -58,14 +60,14 @@ class LogisticRegression:
 # ------------------------------
 # Load Dataset (Wine Quality)
 # ------------------------------
-df = pd.read_csv("data/winequality-white.csv", sep=";")
+df = pd.read_csv("data/winequality-red.csv", sep=";")
 
 # Binary classification: good (quality >= 6) vs bad (quality < 6)
 df["label"] = (df["quality"] >= 6).astype(int)
 X = df.drop(["quality", "label"], axis=1).values
 y = df["label"].values
+y = np.array(y)
 
-# Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
