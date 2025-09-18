@@ -57,9 +57,7 @@ class LogisticRegression:
         return (self.predict_proba(X) >= 0.5).astype(int)
 
 
-# ------------------------------
 # Load Dataset (Wine Quality)
-# ------------------------------
 inp = int(input("Please choose red wine (1) or white wine (2). "))
 wine_type = None
 
@@ -88,24 +86,21 @@ scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
-# ------------------------------
+
 # Train Scratch Logistic Regression
-# ------------------------------
 model = LogisticRegression(lr=0.1, epochs=1000)
 model.fit(X_train, y_train)
 
-# ------------------------------
+
 # Evaluate
-# ------------------------------
 y_pred = model.predict(X_test)
 
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
 print("Classification Report:\n", classification_report(y_test, y_pred))
 
-# ------------------------------
+
 # Visualizations
-# ------------------------------
 
 # 1. Loss Curve
 plt.figure()
@@ -161,11 +156,7 @@ plt.ylabel("Weight Value")
 plt.savefig(f"out/{wine_type}_Feature_Weights.png")
 plt.show()
 
-exit()
-
-# Not run
-
-print("Test wine")
+print("Test wine made up wine")
 new_wine = np.array([[10.8,0.3,0.74,2.6,0.095,
                      9,28,0.9994,3.2,0.77,4.0]])
 
