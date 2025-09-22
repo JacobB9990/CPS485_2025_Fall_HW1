@@ -9,6 +9,7 @@ from sklearn.metrics import (
     roc_curve, auc
 )
 
+
 class LogisticRegression:
     def __init__(self, lr=0.01, epochs=1000):
         self.lr = lr
@@ -50,7 +51,8 @@ class LogisticRegression:
 
     def predict_proba(self, X):
         if self.w is None:
-            raise ValueError("Model weights are not initialized. Fit the model before prediction.")
+            raise ValueError(
+                "Model weights are not initialized. Fit the model before prediction.")
         return self.sigmoid(np.dot(X, self.w) + self.b)
 
     def predict(self, X):
@@ -113,9 +115,9 @@ plt.show()
 
 # 2. Confusion Matrix Heatmap
 cm = confusion_matrix(y_test, y_pred)
-plt.figure(figsize=(5,4))
+plt.figure(figsize=(5, 4))
 sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
-            xticklabels=["Bad","Good"], yticklabels=["Bad","Good"])
+            xticklabels=["Bad", "Good"], yticklabels=["Bad", "Good"])
 plt.xlabel("Predicted")
 plt.ylabel("Actual")
 plt.title(f"Confusion Matrix Heatmap ({wine_type})")
@@ -129,7 +131,7 @@ roc_auc = auc(fpr, tpr)
 
 plt.figure()
 plt.plot(fpr, tpr, color="blue", label=f"AUC = {roc_auc:.2f}")
-plt.plot([0,1],[0,1], color="red", linestyle="--")
+plt.plot([0, 1], [0, 1], color="red", linestyle="--")
 plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title(f"ROC Curve ({wine_type})")
@@ -138,17 +140,17 @@ plt.savefig(f"out/{wine_type}_ROC_Curve.png")
 plt.show()
 
 # 4. Feature Correlation Heatmap (dataset-level)
-plt.figure(figsize=(10,8))
+plt.figure(figsize=(10, 8))
 sns.heatmap(df.corr(), cmap="coolwarm", annot=False)
 plt.title(f"Feature Correlation Heatmap ({wine_type})")
 plt.savefig(f"out/{wine_type}_Feature_Weights_Correlation_Heatmap.png")
 plt.show()
 
 # 5. Feature Weights (from logistic regression)
-feature_names = df.drop(["quality","label"], axis=1).columns
+feature_names = df.drop(["quality", "label"], axis=1).columns
 weights = model.w
 
-plt.figure(figsize=(10,5))
+plt.figure(figsize=(10, 5))
 sns.barplot(x=feature_names, y=weights)
 plt.xticks(rotation=45)
 plt.title(f"Feature Weights (Logistic Regression) ({wine_type})")
@@ -157,8 +159,8 @@ plt.savefig(f"out/{wine_type}_Feature_Weights.png")
 plt.show()
 
 print("Test wine made up wine")
-new_wine = np.array([[10.8,0.3,0.74,2.6,0.095,
-                     9,28,0.9994,3.2,0.77,4.0]])
+new_wine = np.array([[10.8, 0.3, 0.74, 2.6, 0.095,
+                     9, 28, 0.9994, 3.2, 0.77, 4.0]])
 
 new_wine_scaled = scaler.transform(new_wine)
 prediction = model.predict(new_wine_scaled)[0]
